@@ -13,6 +13,7 @@ using ThumblysFieldTripsAPI.Helpers;
 using ThumblysFieldTripsAPI.Patches;
 using UnityEngine;
 using UnityEngine.Events;
+using static UnityEngine.Experimental.Rendering.RayTracingAccelerationStructure;
 
 namespace ThumblysFieldTripsAPI.Builders
 {
@@ -25,6 +26,7 @@ namespace ThumblysFieldTripsAPI.Builders
 
         private Vector3 _busPos = Vector3.zero;
         private Direction _busDirection = Direction.North;
+        private BusSettings _busSettings = new BusSettings();
 
         private List<MinigameSettings> _MinigamesToAdd = new List<MinigameSettings>();
         private List<MinigameSettings> _TutorialsToAdd = new List<MinigameSettings>();
@@ -43,8 +45,6 @@ namespace ThumblysFieldTripsAPI.Builders
 
         private TimeScaleModifier _timescale = new TimeScaleModifier(0f, 0f, 0f);
 
-        private static readonly FieldInfo _onPress = AccessTools.Field(typeof(ClickableEventTrigger), "OnPress");
-
         private static readonly FieldInfo _potentialItems = AccessTools.Field(typeof(FieldTripBaseRoomFunction), "potentialItems");
         private static readonly FieldInfo _guaranteedItems = AccessTools.Field(typeof(FieldTripBaseRoomFunction), "guaranteedItems");
         private static readonly FieldInfo _objectBase = AccessTools.Field(typeof(FieldTripBaseRoomFunction), "objectBase");
@@ -55,6 +55,8 @@ namespace ThumblysFieldTripsAPI.Builders
         private static readonly FieldInfo _itemLimit = AccessTools.Field(typeof(FieldTripBaseRoomFunction), "itemLimit");
         private static readonly FieldInfo _pickupsToPitOffset = AccessTools.Field(typeof(FieldTripBaseRoomFunction), "pickupsToPitOffset");
         private static readonly FieldInfo _minigameTimeScale = AccessTools.Field(typeof(FieldTripBaseRoomFunction), "minigameTimeScale");
+
+        private static readonly FieldInfo _soundOnStart = AccessTools.Field(typeof(AudioManager), "soundOnStart");
 
         /// <summary>
         /// Builds the FieldTripBaseRoomFunction.
@@ -73,9 +75,34 @@ namespace ThumblysFieldTripsAPI.Builders
             busOccupied.localPosition = bus.localPosition;
             busOccupied.localRotation = bus.rotation;
             Transform exitTrigger = Object.Instantiate(FieldTripsAPI.assetMan.Get<Transform>("ExitTrigger"), bus);
-            exitTrigger.localPosition = new Vector3(6, 5, 0);
+            exitTrigger.localPosition = new Vector3(6, 5, 0) + _busSettings.busTriggerOffset;
             exitTrigger.localRotation = Quaternion.Euler(0, 180, 0);
             exitTrigger.SetParent(objectBase.transform, true);
+
+            if (_busSettings.busMaterial != null)
+            {
+                foreach (MeshRenderer _meshrender in bus.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    _meshrender.transform.localPosition += _busSettings.busOffset;
+                    _meshrender.transform.localScale = _meshrender.gameObject.name == "Bus_1" ? new Vector3(
+                        _busSettings.busSize.x,
+                        _busSettings.busSize.y,
+                        _busSettings.busSize.z)
+                        : _busSettings.busSize;
+                    _meshrender.material = _busSettings.busMaterial;
+                }
+                foreach (MeshRenderer _meshrender in busOccupied.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    _meshrender.transform.localPosition += _busSettings.busOffset;
+                    _meshrender.transform.localScale = _meshrender.gameObject.name == "Bus_1" ? new Vector3(
+                        _busSettings.busSize.x,
+                        _busSettings.busSize.y,
+                        _busSettings.busSize.z)
+                        : _busSettings.busSize;
+                    _meshrender.material = _busSettings.busMaterialOccupied != null ? _busSettings.busMaterialOccupied : _busSettings.busMaterial;
+                }
+            }
+            if (_busSettings.busSound != null) { _soundOnStart.SetValue(bus.GetComponent<PropagatedAudioManager>(), new SoundObject[] { _busSettings.busSound }); }
 
             foreach (GameObject obj in _ObjectsToToggle)
             {
@@ -250,6 +277,29 @@ namespace ThumblysFieldTripsAPI.Builders
         public FieldTripRoomFunctionBuilder AddObjectToToggle(GameObject gameObject)
         {
             _ObjectsToToggle.Add(gameObject);
+            return this;
+        }
+
+        /// <summary>
+        /// Sets a custom appearance for the entrance bus.
+        /// </summary>
+        public FieldTripRoomFunctionBuilder SetEntranceBus(Material mat, Material occupiedMat) => SetEntranceBus(mat, occupiedMat, null);
+
+        /// <summary>
+        /// Sets a custom appearance and sound for the entrance bus.
+        /// </summary>
+        public FieldTripRoomFunctionBuilder SetEntranceBus(Material mat, Material occupiedMat, SoundObject sound) => SetEntranceBus(mat, occupiedMat, sound, Vector3.zero);
+
+
+        /// <summary>
+        /// Sets a custom appearance and sound for the entrance bus.
+        /// </summary>
+        public FieldTripRoomFunctionBuilder SetEntranceBus(Material mat, Material occupiedMat, SoundObject sound, Vector3 triggerOffset)
+        {
+            _busSettings.busMaterial = mat;
+            _busSettings.busMaterialOccupied = occupiedMat;
+            _busSettings.busSound = sound;
+            _busSettings.busTriggerOffset = triggerOffset;
             return this;
         }
     }

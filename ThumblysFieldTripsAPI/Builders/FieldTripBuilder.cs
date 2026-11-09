@@ -1,14 +1,16 @@
-﻿using ThumblysFieldTripsAPI.Extentions;
-using MTM101BaldAPI;
-using System;
-using UnityEngine;
+﻿using MTM101BaldAPI;
 using MTM101BaldAPI.Components.Animation;
+using System;
+using System.Linq;
+using ThumblysFieldTripsAPI.Extentions;
+using UnityEngine;
 
 namespace ThumblysFieldTripsAPI.Builders
 {
     public class FieldTripBuilder
     {
         private RoomAssetPlacementData _fieldTripHub;
+        private BusSettings _busSettings = new BusSettings();
 
         private FieldTrips _type;
         private string _enumName = "";
@@ -22,7 +24,7 @@ namespace ThumblysFieldTripsAPI.Builders
         private SpriteAnimation _baldiAnimation;
 
         /// <summary>
-        /// Builds the ExtendedFieldTripObject.
+        /// Builds the FieldTripObject.
         /// </summary>
         public ExtendedFieldTripObject Build()
         {
@@ -47,7 +49,7 @@ namespace ThumblysFieldTripsAPI.Builders
             fieldTripObject.spawnPoint = _spawnPoint;
             fieldTripObject.animationName = _animName;
             fieldTripObject.nameKey = "Level_Trip_" + _nameKey;
-            fieldTripObject.talkAnimation = _baldiAnimation;
+            fieldTripObject.busSettings = _busSettings;
 
             FieldTripsAPI.fieldTripEntranceAnimators.ForEach(x => x.AddAnimation(fieldTripObject.animationName, _baldiAnimation));
 
@@ -190,6 +192,27 @@ namespace ThumblysFieldTripsAPI.Builders
         {
             _animName = animName;
             _baldiAnimation = animation;
+            return this;
+        }
+
+        /// <summary>
+        /// Sets a custom appearance for the entrance bus.
+        /// </summary>
+        public FieldTripBuilder SetEntranceBus(Material mat) => SetEntranceBus(mat, null, Vector3.zero);
+
+        /// <summary>
+        /// Sets a custom appearance and sound for the entrance bus.
+        /// </summary>
+        public FieldTripBuilder SetEntranceBus(Material mat, SoundObject sound) => SetEntranceBus(mat, sound, Vector3.zero);
+
+        /// <summary>
+        /// Sets a custom appearance and sound for the entrance bus.
+        /// </summary>
+        public FieldTripBuilder SetEntranceBus(Material mat, SoundObject sound, Vector3 triggerOffset)
+        {
+            _busSettings.busMaterial = mat;
+            _busSettings.busSound = sound;
+            _busSettings.busTriggerOffset = triggerOffset;
             return this;
         }
     }

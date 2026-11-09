@@ -48,6 +48,7 @@ namespace ThumblysFieldTripsAPI.Registers
         private HashSet<string> _tags = new HashSet<string>();
 
         public ScoringType scoreType = ScoringType.HighestScore;
+        public bool isTimeMinigame => scoreType.IsTimeScoring();
 
         public PluginInfo info => _info;
         private PluginInfo _info;

@@ -37,9 +37,9 @@ namespace ThumblysFieldTripsAPI.Extentions
             MinigameMetadata minigameMeta = MinigameMetaStorage.Instance.Get(minigame);
 
             titleTmp.text = Singleton<LocalizationManager>.Instance.GetLocalizedText(nameKey) + " " + Singleton<LocalizationManager>.Instance.GetLocalizedText("Mgm_Leaderboard");
-            List<FieldTripScore> sortedScores = Singleton<ModdedFieldTripScoreManager>.Instance.GetSortedScoresForMinigame(enumName, minigameMeta.flags.HasFlag(MinigameFlags.TimeScoring));
+            List<FieldTripScore> sortedScores = Singleton<ModdedFieldTripScoreManager>.Instance.GetSortedScoresForMinigame(enumName, minigameMeta.scoreType.GetWinsType());
 
-            bool isTimed = minigameMeta.flags.HasFlag(MinigameFlags.TimeScoring);
+            bool isTimed = minigameMeta.isTimeMinigame;
 
             for (int i = 0; i < nameTmp.Length; i++)
             {

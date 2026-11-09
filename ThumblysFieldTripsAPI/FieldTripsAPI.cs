@@ -76,6 +76,14 @@ namespace ThumblysFieldTripsAPI
             TripScenes.Add(new TripMenuSettings(scene, nameKey, descKey));
         }
 
+        /// <summary>
+        /// Creates a SceneObject and Manager and button to the trip pick screen.
+        /// </summary>
+        public static void AddTripToMenu(SceneObject tripScene, string nameKey, string descKey)
+        {
+            TripScenes.Add(new TripMenuSettings(tripScene, nameKey, descKey));
+        }
+
         private IEnumerator RegisterFinal()
         {
             yield return 2;

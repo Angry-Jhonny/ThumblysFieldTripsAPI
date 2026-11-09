@@ -23,6 +23,7 @@ using ThumblysFieldTripsAPI.Builders;
 using ThumblysFieldTripsAPI.Extentions;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace BunchOfFieldTrips
@@ -66,6 +67,16 @@ namespace BunchOfFieldTrips
             return AssetLoader.SpritesFromSpritesheet(tiling.x, tiling.y, pixelsPerUnit, center, AssetLoader.TextureFromMod(this, paths));
         }
 
+        private List<Sprite> TutorialSpritesLoad(string path)
+        {
+            List<Sprite> sprites = new List<Sprite>();
+            foreach (string pathh in Directory.GetFiles(path))
+            {
+                sprites.Add(AssetLoader.SpriteFromFile(pathh, Vector2.one / 2, 1));
+            }
+            return sprites;
+        }
+
         private IEnumerator RegisterFarm()
         {
             yield return 6;
@@ -74,9 +85,9 @@ namespace BunchOfFieldTrips
 
             FarmMidi = AssetLoader.MidiFromMod("FarmMinigame_1_1", this, root, "FarmMinigame_1_1.mid");
 
-            Texture2D barnBody = AssetLoader.TextureFromMod(this, root, "BarnRedWood.png");
+            Texture2D barnBeams = AssetLoader.TextureFromMod(this, root, "BarnWhiteWall.png");
+            Texture2D barnBody = AssetLoader.TextureFromMod(this, root, "BarnRedWall.png");
             Texture2D BarnDoors = AssetLoader.TextureFromMod(this, root, "BarnDoors.png");
-            Texture2D barnBeams = AssetLoader.TextureFromMod(this, root, "BarnWhiteWood.png");
             Texture2D barnRoof = AssetLoader.TextureFromMod(this, root, "BarnRoof.png");
 
             Texture2D fenceTex = AssetLoader.TextureFromMod(this, root, "AnimalFence.png");
@@ -95,6 +106,8 @@ namespace BunchOfFieldTrips
             Sprite HerdingBG = CreateSprite(vectorCenter, 1, root, "Herding", "HerdingBG.png");
             Sprite HerdingFence = CreateSprite(vectorCenter, 1, root, "Herding", "AnimalFences.png");
             Sprite[] HerdingAnimals = CreateSprites(5, 2, 1, vectorCenter, root, "Herding", "AnimalsSheet.png");
+            Sprite FinishSign = CreateSprite(vectorCenter, 1, root, "Herding", "FinishSign.png");
+            Sprite FinishSignHover = CreateSprite(vectorCenter, 1, root, "Herding", "FinishSign_Hover.png");
 
             Sprite[] HayRotate = CreateSprites(4, 4, 32, new Vector2(0.5f, 0.11f), root, "HayRotate_Sheet.png");
             Sprite[] AnimalsBig = CreateSprites(5, 1, 16, Vector2.right / 2, root, "PenAnimals.png");
@@ -112,6 +125,54 @@ namespace BunchOfFieldTrips
 
             SoundObject farmIntro = CreateSoundobject(Color.green, SoundType.Voice, "Vfx_BAL_Intro_Farm", root, "BAL_Intro_Farm.wav");
             SoundObject farmEnterIntro = CreateSoundobject(Color.green, SoundType.Voice, "Vfx_BAL_FarmIntro_1", root, "BAL_FarmIntro.wav");
+            farmEnterIntro.additionalKeys = new SubtitleTimedKey[]
+            {
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_2",
+                    time = 2.75f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_3",
+                    time = 10.57f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_4",
+                    time = 14.7f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_5",
+                    time = 15.73f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_6",
+                    time = 19.83f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_7",
+                    time = 25.35f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_8",
+                    time = 30f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_9",
+                    time = 32.32f
+                },
+                new SubtitleTimedKey()
+                {
+                    key = "Vfx_BAL_FarmIntro_10",
+                    time = 34.34f
+                }
+            };
 
             SoundObject AnimalsLoop = CreateSoundobject(Color.white, SoundType.Effect, "", root, "AnimalsLoop.wav");
             SoundObject Animal_Chicken = CreateSoundobject(Color.white, SoundType.Effect, "", root, "Herding", "Animal_Chicken.wav");
@@ -126,11 +187,8 @@ namespace BunchOfFieldTrips
                 AssetFinder.FindOfTypeWithName<Sprite>("FarmTalkSheet_1", true)
             };
 
-            List<Sprite> HaystackTutorialSprites = new List<Sprite>();
-            foreach (string path in Directory.GetFiles(Path.Combine(AssetLoader.GetModPath(this), root, "Haystack_TutPics")))
-            {
-                HaystackTutorialSprites.Add(AssetLoader.SpriteFromFile(path, Vector2.one / 2, 1));
-            }
+            List<Sprite> HaystackTutorialSprites = TutorialSpritesLoad(Path.Combine(AssetLoader.GetModPath(this), root, "Haystack_TutPics"));
+            List<Sprite> HerdingTutorialSprites = TutorialSpritesLoad(Path.Combine(AssetLoader.GetModPath(this), root, "Herding_TutPics"));
 
             yield return "BOFT : Loading Farm Objects...";
 
@@ -306,6 +364,23 @@ namespace BunchOfFieldTrips
                 .AddTutorAnimation("BAL_Farm_Talk3", new SpriteAnimation(BAL_Farm_Talk3.ToArray(), 0.75f))
                 .Build();
 
+            MinigameTutorial HerdingTutorial = new MinigameTutorialBuilder()
+                .SetName("MinigameTutorial_Herding")
+                .SetMidi(FarmMidi)
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[0], new Vector3(0, -32, 0.75f), "Mgm_Herding_Tut1"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[1], new Vector3(-60, 110, 0.5f), "Mgm_Herding_Tut2"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[2], new Vector3(100, -160, 1f), "Mgm_Herding_Tut3"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[3], new Vector3(130, -145, 0.4f), "Mgm_Herding_Tut4"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[4], new Vector3(60, 110, 0.5f), "Mgm_Herding_Tut5"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[5], new Vector3(-1, -140, 0.75f), "Mgm_Herding_Tut6"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[6], new Vector3(-30, 70, 0.25f), "Mgm_Herding_Tut7"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[7], new Vector3(160, 150, 0.25f), "Mgm_Herding_Tut8"))
+                .AddScreen(new TutorialScreenInfo(HerdingTutorialSprites[8], new Vector3(100, -70, 0.5f), "Mgm_Herding_Tut9"))
+                .AddTutorAnimation("BAL_Farm_Talk1", new SpriteAnimation(BAL_Farm_Talk1.ToArray(), 1.4f))
+                .AddTutorAnimation("BAL_Farm_Talk2", new SpriteAnimation(BAL_Farm_Talk2.ToArray(), 1.4f))
+                .AddTutorAnimation("BAL_Farm_Talk3", new SpriteAnimation(BAL_Farm_Talk3.ToArray(), 0.75f))
+                .Build();
+
             MinigameBase HaystackMinigame = new MinigameBaseBuilder<Minigame_Haystack>(Info)
                 .SetName("Minigame_Haystack")
                 .SetTitle("Mgm_Haystack_Title", "Mgm_Haystack_Desc")
@@ -396,6 +471,16 @@ namespace BunchOfFieldTrips
             HerdingMinigame.AddDisableOnPauseObject(animalsSFX);
             Herding.aud_correct = AssetFinder.FindOfTypeWithName<SoundObject>("YTPPickup_0", true);
             Herding.aud_incorrect = AssetFinder.FindOfTypeWithName<SoundObject>("Activity_Incorrect", true);
+            GameObject finishSign = UIHelpers.CreateImage(FinishSign, fenceImage.transform, new Vector3(450, 350, 0), true).gameObject;
+            finishSign.tag = "Button";
+            StandardMenuButton finishButton = finishSign.AddComponent<StandardMenuButton>();
+            finishButton.image = finishSign.GetComponent<Image>();
+            finishButton.swapOnHigh = true;
+            finishButton.unhighlightedSprite = FinishSign;
+            finishButton.highlightedSprite = FinishSignHover;
+            finishButton.OnPress = new UnityEvent();
+
+            Herding.finishSign = finishSign;
 
 
             Image animalPref = new GameObject("FarmAnimal").AddComponent<Image>();
@@ -493,7 +578,7 @@ namespace BunchOfFieldTrips
                 .AddMinigameTrigger(new MinigameSettings(HaystackMinigame, new Vector3(116, 5, 150)))
                 .AddMinigameTutorialBaldi(HaystackTutorial, new Vector3(125, 5, 144))
                 .AddMinigameTrigger(new MinigameSettings(HerdingMinigame, new Vector3(145, 5, 100)))
-                .AddMinigameTutorialBaldi(HaystackTutorial, new Vector3(145, 5, 84))
+                .AddMinigameTutorialBaldi(HerdingTutorial, new Vector3(145, 5, 84))
                 .SetLootTable(loot) // Required
                 .SetItemSettings(8, 3) // Required
                 .SetPitstopItemOffset(new Vector3(-225.25f, 0, 13.5f)) // Required (if there is a Minigame)

@@ -18,11 +18,31 @@ namespace ThumblysFieldTripsAPI.Patches
     [HarmonyPatch(typeof(FieldTripEntranceRoomFunction), "Initialize")]
     internal class EntranceRoomFunctionPatch
     {
-        public static void Prefix(FieldTripEntranceRoomFunction __instance, RoomController room, ref Animator ___animator, ref SoundObject ___audCampIntro)
+        private static readonly FieldInfo _soundOnStart = AccessTools.Field(typeof(AudioManager), "soundOnStart");
+
+        public static void Prefix(FieldTripEntranceRoomFunction __instance, RoomController room, ref Animator ___animator, ref SoundObject ___audCampIntro, ref Transform ___busObjects)
         {
             if (!CoreGameManager.Instance.tripPlayed && CoreGameManager.Instance.tripAvailable)
             {
                 ___audCampIntro = CoreGameManager.Instance.currentFieldTrip.intro;
+                if (CoreGameManager.Instance.currentFieldTrip.GetType().IsSubclassOf(typeof(ExtendedFieldTripObject)) || CoreGameManager.Instance.currentFieldTrip.GetType() == typeof(ExtendedFieldTripObject))
+                {
+                    ExtendedFieldTripObject moddedTrip = (ExtendedFieldTripObject)CoreGameManager.Instance.currentFieldTrip;
+                    Transform bus = ___busObjects.Find("Bus");
+                    Transform clicktrigger = ___busObjects.Find("TripEntranceTrigger");
+                    clicktrigger.localPosition += moddedTrip.busSettings.busTriggerOffset;
+                    
+                    if (moddedTrip.busSettings.busMaterial != null)
+                    {
+                        foreach (MeshRenderer _meshrender in bus.GetComponentsInChildren<MeshRenderer>(true))
+                        {
+                            _meshrender.transform.localPosition += moddedTrip.busSettings.busOffset;
+                            _meshrender.transform.localScale = moddedTrip.busSettings.busSize;
+                            _meshrender.material = moddedTrip.busSettings.busMaterial;
+                        }
+                    }
+                    if (moddedTrip.busSettings.busSound != null) { _soundOnStart.SetValue(bus.GetComponent<PropagatedAudioManager>(), new SoundObject[] { moddedTrip.busSettings.busSound }); }
+                }
             }
         }
     }

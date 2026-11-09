@@ -1,4 +1,4 @@
-﻿using CampfireFrenzy;
+﻿using PicnicPanic;
 using System.Collections;
 using System.Collections.Generic;
 using ThumblysFieldTripsAPI.Extentions;
@@ -13,8 +13,8 @@ namespace BunchOfFieldTrips.Herding
 
         public static List<AnimalInfo> possibleAnimals = new List<AnimalInfo>();
 
-        public int maxRoundsNormal = 8;
-        public int maxRoundsScoring = 12;
+        public int maxRoundsNormal = 5;
+        public int maxRoundsScoring = 11;
 
         protected List<BaseAnimalButton> animals = new List<BaseAnimalButton>();
         public BaseAnimalButton farmAnimalPrefab;
@@ -22,9 +22,10 @@ namespace BunchOfFieldTrips.Herding
         public Transform gameRect;
         public Transform animalRect;
         public List<Image> sectorSignImages = new List<Image>();
+        public GameObject finishSign;
 
         public Vector2 minMoveSpace = new Vector2(47, 12);
-        public Vector2 maxMoveSpace = new Vector2(433, 51);
+        public Vector2 maxMoveSpace = new Vector2(383, 51);
 
         public Vector2 startFenceOffset = new Vector2(47, 70);
         public Vector2 FenceSize = new Vector2(193, 133);
@@ -41,11 +42,16 @@ namespace BunchOfFieldTrips.Herding
         protected float timer;
         protected float scoreTimer;
 
+        protected float timeMultiplier = 1;
+
         protected bool sorting;
 
         public override void Initialize(MinigameBase minigameBase, bool scoringMode)
         {
             base.Initialize(minigameBase, scoringMode);
+            finishSign.SetActive(false);
+            finishSign.GetComponent<StandardMenuButton>().OnPress.AddListener(() => FinishButton());
+            timeMultiplier = 1f;
             SetScore(0);
             minigameHud.SetCountdown(0, 0);
             if (!scoringMode)
@@ -68,7 +74,7 @@ namespace BunchOfFieldTrips.Herding
             if (!sorting) return;
             if (timer > 0)
             {
-                timer -= minigameBase.DeltaTime;
+                timer -= minigameBase.DeltaTime * timeMultiplier;
                 minigameHud.SetCountdown(timer, maxTimer);
             }
             else
@@ -81,7 +87,8 @@ namespace BunchOfFieldTrips.Herding
         {
             base.VirtualStart();
             SetScore(0);
-            minigameBase.AdvanceRound(1f);
+            minigameHud.Reinitialize();
+            minigameBase.AdvanceRound(0.75f);
             perfect = true;
         }
 
@@ -95,6 +102,8 @@ namespace BunchOfFieldTrips.Herding
         public override void StartRound()
         {
             base.StartRound();
+            finishSign.SetActive(true);
+            timeMultiplier = 1f;
             maxTimer = 3 + 7 * minigameBase.CurrentRound;
             timer = maxTimer;
             sorting = true;
@@ -118,6 +127,13 @@ namespace BunchOfFieldTrips.Herding
                     SpawnAnimal(info, true);
                 }
             }
+        }
+
+        public void FinishButton()
+        {
+            CursorController.Instance.DisableClick(true);
+            finishSign.SetActive(false);
+            timeMultiplier = 2f + (minigameBase.CurrentRound * 1.5f);
         }
 
         public virtual bool IsSorted()
@@ -162,6 +178,7 @@ namespace BunchOfFieldTrips.Herding
 
         public virtual void TimerEnd()
         {
+            finishSign.SetActive(false);
             sorting = false;
             bool sorted = IsSorted();
             minigameBase.AudioManager.PlaySingle(sorted ? aud_correct : aud_incorrect);
@@ -172,9 +189,23 @@ namespace BunchOfFieldTrips.Herding
                 {
                     if (perfect) minigameBase.AwardPerfectBonus();
 
-                    base.minigameBase.Win();
+                    if (minigameBase.CurrentRound > maxRoundsNormal)
+                    {
+                        minigameBase.Win();
+                    }
+                    else
+                    {
+                        StartCoroutine(waitEnumerator());
+                    }
                 }
-                StartCoroutine(waitEnumerator());
+                else if (minigameBase.CurrentRound < maxRoundsScoring || perfect)
+                {
+                    StartCoroutine(waitEnumerator());
+                }
+                else
+                {
+                    minigameBase.SetScore(score);
+                }
             }
             else
             {
@@ -184,11 +215,11 @@ namespace BunchOfFieldTrips.Herding
                 {
                     if (scoringMode)
                     {
-                        base.minigameBase.SetScore(score);
+                        minigameBase.SetScore(score);
                     }
                     else
                     {
-                        base.minigameBase.Lose();
+                        minigameBase.Lose();
                     }
 
                     Singleton<MusicManager>.Instance.StopFile();
@@ -205,7 +236,7 @@ namespace BunchOfFieldTrips.Herding
             yield return new WaitForSeconds(3);
             CursorController.Instance.DisableClick(false);
             VirtualReset();
-            minigameBase.AdvanceRound(1f);
+            minigameBase.AdvanceRound(0.5f);
         }
 
         public virtual void SpawnAnimal(AnimalInfo info, bool decoy)
