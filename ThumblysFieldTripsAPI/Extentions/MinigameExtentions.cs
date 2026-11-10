@@ -50,6 +50,8 @@ namespace ThumblysFieldTripsAPI.Extentions
             }
         }
 
+        //TODO: Add a function for minigame base called SetTime(double)
+
         // boohoo not useful :sob:
         /*public static void AddCountdown(this MinigameHUD HUD)
         {
