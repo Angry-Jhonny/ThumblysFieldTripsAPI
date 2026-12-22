@@ -3,24 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\thumblysfieldtripsapi\\patches\\patches.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|solutionrelative:thumblysfieldtripsapi\\patches\\patches.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{04841EB3-889D-4AB9-BBD1-49053529B312}|FarmComeback\\BunchOfFieldTrips.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\farmcomeback\\bunchoftripspluginplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04841EB3-889D-4AB9-BBD1-49053529B312}|FarmComeback\\BunchOfFieldTrips.csproj|solutionrelative:farmcomeback\\bunchoftripspluginplugin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\thumblysfieldtripsapi\\fieldtripsapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|solutionrelative:thumblysfieldtripsapi\\fieldtripsapi.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{04841EB3-889D-4AB9-BBD1-49053529B312}|FarmComeback\\BunchOfFieldTrips.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\farmcomeback\\reaping\\minigame_reaping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04841EB3-889D-4AB9-BBD1-49053529B312}|FarmComeback\\BunchOfFieldTrips.csproj|solutionrelative:farmcomeback\\reaping\\minigame_reaping.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\thumblysfieldtripsapi\\registers\\metadata\\minigamemanagement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|solutionrelative:thumblysfieldtripsapi\\registers\\metadata\\minigamemanagement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\thumblysfieldtripsapi\\helpers\\minigamestartclickable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|solutionrelative:thumblysfieldtripsapi\\helpers\\minigamestartclickable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\thumblysfieldtripsapi\\extentions\\moddedminigamehighscoretable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{EC618CE7-849A-4678-8FC4-B0D35166C26E}|ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI.csproj|solutionrelative:thumblysfieldtripsapi\\extentions\\moddedminigamehighscoretable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{04841EB3-889D-4AB9-BBD1-49053529B312}|FarmComeback\\BunchOfFieldTrips.csproj|c:\\users\\thumbly\\desktop\\projects\\thumblysfieldtripsapi\\farmcomeback\\haystack\\minigame_haystack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{04841EB3-889D-4AB9-BBD1-49053529B312}|FarmComeback\\BunchOfFieldTrips.csproj|solutionrelative:farmcomeback\\haystack\\minigame_haystack.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -30,68 +22,46 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "MinigameManagement.cs",
-              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Registers\\Metadata\\MinigameManagement.cs",
-              "RelativeDocumentMoniker": "ThumblysFieldTripsAPI\\Registers\\Metadata\\MinigameManagement.cs",
-              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Registers\\Metadata\\MinigameManagement.cs",
-              "RelativeToolTip": "ThumblysFieldTripsAPI\\Registers\\Metadata\\MinigameManagement.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAcAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-20T14:07:01.208Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MinigameStartClickable.cs",
-              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Helpers\\MinigameStartClickable.cs",
-              "RelativeDocumentMoniker": "ThumblysFieldTripsAPI\\Helpers\\MinigameStartClickable.cs",
-              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Helpers\\MinigameStartClickable.cs",
-              "RelativeToolTip": "ThumblysFieldTripsAPI\\Helpers\\MinigameStartClickable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-18T19:22:06.892Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ModdedMinigameHighScoreTable.cs",
-              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Extentions\\ModdedMinigameHighScoreTable.cs",
-              "RelativeDocumentMoniker": "ThumblysFieldTripsAPI\\Extentions\\ModdedMinigameHighScoreTable.cs",
-              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Extentions\\ModdedMinigameHighScoreTable.cs",
-              "RelativeToolTip": "ThumblysFieldTripsAPI\\Extentions\\ModdedMinigameHighScoreTable.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAqwDUAAAAzAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-09T18:31:23.679Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Patches.cs",
-              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Patches\\Patches.cs",
-              "RelativeDocumentMoniker": "ThumblysFieldTripsAPI\\Patches\\Patches.cs",
-              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\Patches\\Patches.cs",
-              "RelativeToolTip": "ThumblysFieldTripsAPI\\Patches\\Patches.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAgwDQAAABXAAAAAAAAAA==",
+              "Title": "BunchOfTripsPluginPlugin.cs",
+              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\FarmComeback\\BunchOfTripsPluginPlugin.cs",
+              "RelativeDocumentMoniker": "FarmComeback\\BunchOfTripsPluginPlugin.cs",
+              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\FarmComeback\\BunchOfTripsPluginPlugin.cs",
+              "RelativeToolTip": "FarmComeback\\BunchOfTripsPluginPlugin.cs",
+              "ViewState": "AgIAAB4BAAAAAAAAAAAuwDgCAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-09T18:26:38.052Z",
+              "WhenOpened": "2026-12-22T16:56:01.156Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Minigame_Haystack.cs",
+              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\FarmComeback\\Haystack\\Minigame_Haystack.cs",
+              "RelativeDocumentMoniker": "FarmComeback\\Haystack\\Minigame_Haystack.cs",
+              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\FarmComeback\\Haystack\\Minigame_Haystack.cs",
+              "RelativeToolTip": "FarmComeback\\Haystack\\Minigame_Haystack.cs",
+              "ViewState": "AgIAABcAAAAAAAAAAAAQwCoAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T17:16:56.317Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "FieldTripsAPI.cs",
-              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\FieldTripsAPI.cs",
-              "RelativeDocumentMoniker": "ThumblysFieldTripsAPI\\FieldTripsAPI.cs",
-              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\ThumblysFieldTripsAPI\\FieldTripsAPI.cs",
-              "RelativeToolTip": "ThumblysFieldTripsAPI\\FieldTripsAPI.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAgwDkAAABJAAAAAAAAAA==",
+              "Title": "Minigame_Reaping.cs",
+              "DocumentMoniker": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\FarmComeback\\Reaping\\Minigame_Reaping.cs",
+              "RelativeDocumentMoniker": "FarmComeback\\Reaping\\Minigame_Reaping.cs",
+              "ToolTip": "C:\\Users\\Thumbly\\Desktop\\Projects\\ThumblysFieldTripsAPI\\FarmComeback\\Reaping\\Minigame_Reaping.cs",
+              "RelativeToolTip": "FarmComeback\\Reaping\\Minigame_Reaping.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-09T18:26:03.819Z",
+              "WhenOpened": "2026-12-22T17:13:17.577Z",
               "EditorCaption": ""
             }
           ]

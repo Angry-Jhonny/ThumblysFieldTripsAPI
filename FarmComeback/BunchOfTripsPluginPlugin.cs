@@ -3,6 +3,7 @@ using BepInEx.Bootstrap;
 using BunchOfFieldTrips.Editor;
 using BunchOfFieldTrips.Haystack;
 using BunchOfFieldTrips.Herding;
+using BunchOfFieldTrips.Reaping;
 using HarmonyLib;
 using MTM101BaldAPI;
 using MTM101BaldAPI.AssetTools;
@@ -557,6 +558,24 @@ namespace BunchOfFieldTrips
                     sound = Animal_Gorilla
                 }
             });
+
+            #endregion
+
+            #region Reaping
+
+            MinigameBase ReapingMinigame = new MinigameBaseBuilder<Minigame_Reaping>(Info)
+                .SetName("Minigame_Reaping")
+                .SetTitle("Mgm_Reaping_Title", "Mgm_Reaping_Desc")
+                .SetMusic(FarmMidi)
+                .SetEndText("Mgm_Reaping_Win", "Mgm_Reaping_Lose")
+                .SetEnum("Reaping")
+                .Build();
+            Minigame_Reaping Reaping = ReapingMinigame.GetComponent<Minigame_Reaping>();
+            gameRect = ReapingMinigame.transform.Find("GameCanvas").Find("Game");
+            hud = Instantiate(FieldTripsAPI.minigameHudPref, gameRect);
+            ReapingMinigame.GetComponent<Minigame_Reaping>().minigameHud = hud;
+
+            gameRect.Find("BG").GetComponent<Image>().sprite = ReapingBG;
 
             #endregion
 

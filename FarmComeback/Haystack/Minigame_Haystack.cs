@@ -10,10 +10,7 @@ namespace BunchOfFieldTrips.Haystack
     {
         public MinigameHUD minigameHud;
 
-        public SoundObject audToss;
-        public SoundObject audTossLands;
-
-        public SoundObject audWrong;
+        public SoundObject audToss, audTossLands, audWrong;
 
         public Sprite[] HaySprites = new Sprite[0];
 
@@ -36,17 +33,14 @@ namespace BunchOfFieldTrips.Haystack
             yDeltaId = "CursorYDelta"
         };
 
-        private Vector2 analogThisFrame;
-        private Vector2 deltaThisFrame;
-        private Vector2 Range = new Vector2(40, 440);
+        private Vector2 analogThisFrame, deltaThisFrame, Range = new Vector2(40, 440);
         protected Vector3 localPosition = new Vector3(240, 30, 0);
 
         private float position;
 
         protected float playerWobble;
 
-        protected int remaining = 40;
-        protected int remainingBeforeScroll = 4;
+        protected int remaining = 40, remainingBeforeScroll = 4;
 
         protected int HayFallSpeed { get; private set; }
 
@@ -91,23 +85,15 @@ namespace BunchOfFieldTrips.Haystack
             UpdatePlayerPosition();
 
             if (scoringMode)
-            {
                 minigameHud.SetScore(score);
-            }
             else
-            {
                 minigameHud.SetRemaining(remaining);
-            }
 
             foreach (SpriteController hay in  fallingHays)
-            {
                 Destroy(hay.gameObject);
-            }
 
             foreach (SpriteController hay in stackedHays)
-            {
                 Destroy(hay.gameObject);
-            }
             fallingHays.Clear();
             stackedHays.Clear();
         }
@@ -129,14 +115,9 @@ namespace BunchOfFieldTrips.Haystack
                 {
                     float distancex = Mathf.Abs(currentSupport.position.x - hay.RectTransform.position.x);
 
-                    if (distancex < 51f)
-                    {
-                        MoveHayCheck(hay);
-                    }
+                    if (distancex < 51f) MoveHayCheck(hay);
                     else
-                    {
                         hay.SetPosition(hay.Position - new Vector2(0, HayFallSpeed * minigameBase.DeltaTime * MinigameSpeed));
-                    }
                     if (hay.RectTransform.anchoredPosition.y <= -40)
                     {
                         HayFell(hay);
@@ -227,20 +208,14 @@ namespace BunchOfFieldTrips.Haystack
             if (minigameHud.livesLost == 3)
             {
                 if (scoringMode)
-                {
                     minigameBase.SetScore(base.score);
-                }
                 else
-                {
                     minigameBase.Lose();
-                }
                 Singleton<MusicManager>.Instance.StopFile();
                 Singleton<MusicManager>.Instance.StopMidi();
             }
             else
-            {
                 StartCoroutine(QueueHayLaunch());
-            }
             Destroy(HaySprite.gameObject);
         }
 
@@ -271,9 +246,7 @@ namespace BunchOfFieldTrips.Haystack
         {
             base.AddScore(amount);
             if (scoringMode)
-            {
                 minigameHud.SetScore(score);
-            }
             else
             {
                 remaining --;

@@ -60,9 +60,7 @@ namespace BunchOfFieldTrips.Herding
                 minigameBase.SetFinalRound(maxRoundsNormal);
             }
             else
-            {
                 minigameBase.SetFinalRound(maxRoundsScoring);
-            }
             sorting = false;
 
             VirtualReset();
@@ -78,9 +76,7 @@ namespace BunchOfFieldTrips.Herding
                 minigameHud.SetCountdown(timer, maxTimer);
             }
             else
-            {
                 TimerEnd();
-            }
         }
 
         public override void VirtualStart()
@@ -119,13 +115,9 @@ namespace BunchOfFieldTrips.Herding
                 AnimalInfo info = animalList[i];
                 sectorSignImages[i].sprite = info.animal;
                 for (int j = 0; j < Mathf.RoundToInt(Random.Range(2, 4) * minigameBase.CurrentRound / 2); j++)
-                {
                     SpawnAnimal(info, false);
-                }
                 for (int j = 0; j < Mathf.RoundToInt(Random.Range(0, 2) * minigameBase.CurrentRound / 4); j++)
-                {
                     SpawnAnimal(info, true);
-                }
             }
         }
 
@@ -171,10 +163,7 @@ namespace BunchOfFieldTrips.Herding
             return flag;
         }
 
-        public void SetTimeScore()
-        {
-            scoreTimer = timer;
-        }
+        public void SetTimeScore() => scoreTimer = timer;
 
         public virtual void TimerEnd()
         {
@@ -190,22 +179,14 @@ namespace BunchOfFieldTrips.Herding
                     if (perfect) minigameBase.AwardPerfectBonus();
 
                     if (minigameBase.CurrentRound > maxRoundsNormal)
-                    {
                         minigameBase.Win();
-                    }
                     else
-                    {
                         StartCoroutine(waitEnumerator());
-                    }
                 }
                 else if (minigameBase.CurrentRound < maxRoundsScoring || perfect)
-                {
                     StartCoroutine(waitEnumerator());
-                }
                 else
-                {
                     minigameBase.SetScore(score);
-                }
             }
             else
             {
@@ -214,13 +195,9 @@ namespace BunchOfFieldTrips.Herding
                 if (minigameHud.livesLost >= 3)
                 {
                     if (scoringMode)
-                    {
                         minigameBase.SetScore(score);
-                    }
                     else
-                    {
                         minigameBase.Lose();
-                    }
 
                     Singleton<MusicManager>.Instance.StopFile();
                     Singleton<MusicManager>.Instance.StopMidi();
