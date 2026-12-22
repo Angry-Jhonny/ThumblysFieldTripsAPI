@@ -20,6 +20,7 @@ namespace ThumblysFieldTripsAPI.Helpers
         }
         public void ClickableSighted(int player) { }
         public void ClickableUnsighted(int player) { }
+        public void ClickableInSight(int player) { }
         public bool ClickableHidden() => false;
         public bool ClickableRequiresNormalHeight() => true;
     }

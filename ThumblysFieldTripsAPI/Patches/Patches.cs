@@ -80,7 +80,7 @@ namespace ThumblysFieldTripsAPI.Patches
                             Singleton<LocalizationManager>.Instance.GetLocalizedText(___minigameNameKey)),
                         string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText("Steam_Highlight_MinigameHighScore_Desc"),
                             (rank + 1).ToString(),
-                            isTimeScoring ? score : score, Singleton<LocalizationManager>.Instance.GetLocalizedText(___minigameNameKey)),
+                            isTimeScoring ? FieldTripsAPI.FormatTime(__instance.GetComponent<ExtendedMinigame>().ElapsedTime) : score, Singleton<LocalizationManager>.Instance.GetLocalizedText(___minigameNameKey)),
                         3u,
                         0f - __instance.RealTime, __instance.RealTime + 5f,
                         TimelineEventClipPriority.Featured);
@@ -109,23 +109,19 @@ namespace ThumblysFieldTripsAPI.Patches
                 {
                     ___resultsObject.SetActive(true);
                     bool isTimeScoring = MinigameMetaStorage.Instance.Get(___minigame).flags.HasFlag(MinigameFlags.TimeScoring);
-                    string formattedTime = "";
+                    string formattedTime = score.ToString();
                     if (isTimeScoring)
                     {
-                        float currentScore = __instance.GetComponent<ExtendedMinigame>().ElapsedTime;
-                        int seconds = Mathf.FloorToInt(currentScore % 60f);
-                        int minutes = Mathf.FloorToInt(currentScore / 60f);
-                        int miliseconds = Mathf.FloorToInt((currentScore % 1) * 1000);
-                        formattedTime = string.Format(FieldTripsAPI.TimeScoreFormat, minutes, seconds, miliseconds);
+                        formattedTime = FieldTripsAPI.FormatTime(__instance.GetComponent<ExtendedMinigame>().ElapsedTime);
                     }
 
                     if (result)
                     {
-                        ___resultTmp.text = string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText(isTimeScoring ? "Mgm_FinalTime" : "Mgm_FinalScore"), isTimeScoring ? formattedTime : score) + string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText("Mgm_HighScore"), rank + 1);
+                        ___resultTmp.text = string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText(isTimeScoring ? "Mgm_FinalTime" : "Mgm_FinalScore"), formattedTime) + string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText("Mgm_HighScore"), rank + 1);
                     }
                     else
                     {
-                        ___resultTmp.text = string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText(isTimeScoring ? "Mgm_FinalTime" : "Mgm_FinalScore"), isTimeScoring ? formattedTime : score) + Singleton<LocalizationManager>.Instance.GetLocalizedText("Mgm_LoseEndless");
+                        ___resultTmp.text = string.Format(Singleton<LocalizationManager>.Instance.GetLocalizedText(isTimeScoring ? "Mgm_FinalTime" : "Mgm_FinalScore"), formattedTime) + Singleton<LocalizationManager>.Instance.GetLocalizedText("Mgm_LoseEndless");
                     }
                     return false;
                 }

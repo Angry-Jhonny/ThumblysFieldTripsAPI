@@ -19,19 +19,19 @@ namespace ThumblysFieldTripsAPI.Registers
         /// <summary>
         /// This Minigame has no applicable flags.
         /// </summary>
-        None,
+        None = 0,
         /// <summary>
         /// This Minigame uses ElapsedTime and uses ExtendedMinigame.
         /// </summary>
-        TimeScoring,
+        TimeScoring = 1,
         /// <summary>
         /// You can use the cursor for playing the minigame.
         /// </summary>
-        UsesCursor,
+        UsesCursor = 2,
         /// <summary>
         /// Starts the minigame immediatly, used only on tutorials in Vanilla plus.
         /// </summary>
-        SkipsTitle,
+        SkipsTitle = 4,
     }
 
     public class MinigameMetadata : IMetadata<Minigame>

@@ -32,10 +32,7 @@ namespace ThumblysFieldTripsAPI.Extentions
         /// </summary>
         public static void SetTime(this MinigameHUD HUD, float time)
         {
-            int seconds = Mathf.FloorToInt(time % 60f);
-            int minutes = Mathf.FloorToInt(time / 60f);
-            int miliseconds = Mathf.FloorToInt(time % 1 * 1000);
-            ((TMP_Text)_scoreTmp.GetValue(HUD)).text = string.Format(FieldTripsAPI.TimeScoreFormat, minutes, seconds, miliseconds);
+            ((TMP_Text)_scoreTmp.GetValue(HUD)).text = FieldTripsAPI.FormatTime(time);
             HUD.StopAllCoroutines();
         }
 
@@ -51,15 +48,6 @@ namespace ThumblysFieldTripsAPI.Extentions
         }
 
         //TODO: Add a function for minigame base called SetTime(double)
-
-        // boohoo not useful :sob:
-        /*public static void AddCountdown(this MinigameHUD HUD)
-        {
-            if (HUD.GetComponent<MinigameCountdown>() != null)
-            {
-                HUD.GetComponent<MinigameCountdown>().dialImage.enabled = true;
-            }
-        }*/
     }
 
     public class MinigameCountdown : MonoBehaviour
@@ -74,7 +62,7 @@ namespace ThumblysFieldTripsAPI.Extentions
                 dialImage.enabled = false;
                 return;
             }
-            else { dialImage.enabled = true; }
+            dialImage.enabled = true;
             targetValue = Mathf.Clamp01(countdown / totalCountdown);
             dialImage.sprite = dialSprite[Mathf.RoundToInt((1f - targetValue) * (float)(dialSprite.Length - 1))];
         }

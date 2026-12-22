@@ -48,14 +48,10 @@ namespace ThumblysFieldTripsAPI.Extentions
                     nameTmp[i].text = sortedScores[i].name;
                     if (isTimed)
                     {
-                        float currentScore = (float)sortedScores[i].score;
-                        int seconds = Mathf.FloorToInt(currentScore % 60f);
-                        int minutes = Mathf.FloorToInt(currentScore / 60f);
-                        int miliseconds = Mathf.FloorToInt((currentScore % 1) * 1000);
                         TMP_Text text = valueTmp[i];
                         text.alignment = TextAlignmentOptions.Right;
                         text.enableWordWrapping = false;
-                        text.text = string.Format(FieldTripsAPI.TimeScoreFormat, minutes, seconds,miliseconds);
+                        text.text = FieldTripsAPI.FormatTime((float)sortedScores[i].score);
                     }
                     else
                     {
@@ -70,7 +66,7 @@ namespace ThumblysFieldTripsAPI.Extentions
                         TMP_Text text = valueTmp[i];
                         text.alignment = TextAlignmentOptions.Right;
                         text.enableWordWrapping = false;
-                        text.text = string.Format(FieldTripsAPI.TimeScoreFormat, "00", "00", "000");
+                        text.text = FieldTripsAPI.FormatTime(0);
                     }
                     else
                     {

@@ -83,6 +83,8 @@ namespace BunchOfFieldTrips
             yield return "BOFT : Loading Farm Assets...";
             string root = "Farm";
 
+            #region Assets
+
             FarmMidi = AssetLoader.MidiFromMod("FarmMinigame_1_1", this, root, "FarmMinigame_1_1.mid");
 
             Texture2D barnBeams = AssetLoader.TextureFromMod(this, root, "BarnWhiteWall.png");
@@ -108,6 +110,11 @@ namespace BunchOfFieldTrips
             Sprite[] HerdingAnimals = CreateSprites(5, 2, 1, vectorCenter, root, "Herding", "AnimalsSheet.png");
             Sprite FinishSign = CreateSprite(vectorCenter, 1, root, "Herding", "FinishSign.png");
             Sprite FinishSignHover = CreateSprite(vectorCenter, 1, root, "Herding", "FinishSign_Hover.png");
+
+            Sprite ReapingBG = CreateSprite(vectorCenter, 1, root, "Reaping", "ReapingBG.png");
+            Sprite Truck = CreateSprite(vectorCenter, 1, root, "Reaping", "Truck.png");
+            Sprite TruckReaping = CreateSprite(vectorCenter, 1, root, "Reaping", "TruckReaping.png");
+            Sprite[] ReapingObjects = CreateSprites(4, 2, 16, vectorCenter, root, "Reaping", "ReapingObjectsSheet.png");
 
             Sprite[] HayRotate = CreateSprites(4, 4, 32, new Vector2(0.5f, 0.11f), root, "HayRotate_Sheet.png");
             Sprite[] AnimalsBig = CreateSprites(5, 1, 16, Vector2.right / 2, root, "PenAnimals.png");
@@ -190,7 +197,11 @@ namespace BunchOfFieldTrips
             List<Sprite> HaystackTutorialSprites = TutorialSpritesLoad(Path.Combine(AssetLoader.GetModPath(this), root, "Haystack_TutPics"));
             List<Sprite> HerdingTutorialSprites = TutorialSpritesLoad(Path.Combine(AssetLoader.GetModPath(this), root, "Herding_TutPics"));
 
+            #endregion
+
             yield return "BOFT : Loading Farm Objects...";
+
+            #region Decor
 
             GameObject FarmFlagObj = Instantiate(AssetFinder.FindOfTypeWithName<GameObject>("Plant", true));
             FarmFlagObj.gameObject.name = "FarmFlag";
@@ -269,7 +280,11 @@ namespace BunchOfFieldTrips
             LevelLoaderPlugin.Instance.basicObjects.Add("AnimalFence", FenceObject);
             LevelLoaderPlugin.Instance.basicObjects.Add("SoonSign", AssetFinder.FindOfTypeWithName<Transform>("Sign0", true).gameObject);
 
+            #endregion
+
             yield return "BOFT : Loading Farm Hub Asset...";
+
+            #region Hub Room 1
 
             BinaryReader reader = new BinaryReader(File.OpenRead(Path.Combine(AssetLoader.GetModPath(this), "Farm", "Room_FarmHub.rbpl")));
             BaldiRoomAsset formatAsset = BaldiRoomAsset.Read(reader);
@@ -321,6 +336,10 @@ namespace BunchOfFieldTrips
                     weight = 100
                 }
             };
+
+            #endregion
+
+            #region Tutorials
 
             List<Sprite> BAL_Farm_Talk1 = new List<Sprite>();
             for (int i = 6; i <= 16; i++)
@@ -381,6 +400,10 @@ namespace BunchOfFieldTrips
                 .AddTutorAnimation("BAL_Farm_Talk3", new SpriteAnimation(BAL_Farm_Talk3.ToArray(), 0.75f))
                 .Build();
 
+            #endregion
+
+            #region Haystack
+
             MinigameBase HaystackMinigame = new MinigameBaseBuilder<Minigame_Haystack>(Info)
                 .SetName("Minigame_Haystack")
                 .SetTitle("Mgm_Haystack_Title", "Mgm_Haystack_Desc")
@@ -413,7 +436,9 @@ namespace BunchOfFieldTrips
             Haystack.audTossLands = AssetFinder.FindOfTypeWithName<SoundObject>("CampfireLand", true);
             Haystack.audWrong = AssetFinder.FindOfTypeWithName<SoundObject>("Activity_Incorrect", true);
 
+            #endregion
 
+            #region Herding
 
             MinigameBase HerdingMinigame = new MinigameBaseBuilder<Minigame_Herding>(Info)
                 .SetName("Minigame_Herding")
@@ -533,6 +558,10 @@ namespace BunchOfFieldTrips
                 }
             });
 
+            #endregion
+
+            #region Hub Room 2
+
             GameObject plantPref = AssetFinder.FindOfTypeWithName<GameObject>("Plant", true);
 
             GameObject farmAnimalsObject = new GameObject("FarmAnimals");
@@ -594,7 +623,11 @@ namespace BunchOfFieldTrips
                 position = new IntVector2(0, 16)
             };
 
+            #endregion
+
             yield return "BOFT : Creating Farm Field Trip...";
+
+            #region Field Trip
 
             ExtendedFieldTripObject farmTrip = new FieldTripBuilder()
                 .SetName("Farm")
@@ -624,6 +657,7 @@ namespace BunchOfFieldTrips
             vanillaFarmScene.extraAsset = AssetFinder.FindOfTypeWithName<ExtraLevelDataAsset>("PitstopExtraData", true);
             vanillaFarmScene.skybox = AssetFinder.FindOfTypeWithName<Cubemap>("Cubemap_DayStandard", true);
 
+            #endregion
 
             yield return "BOFT : Adding Farm to Level Editor...";
             if (Chainloader.PluginInfos.ContainsKey("mtm101.rulerp.baldiplus.levelstudio")) { EditorSupport.AddEditorContent(); }

@@ -24,7 +24,7 @@ using UnityEngine.UI;
 namespace ThumblysFieldTripsAPI
 {
 
-    [BepInPlugin("thumbly.baldiplus.fieldtripAPI", "Thumbly's Field Trip API", "1.4.0")]
+    [BepInPlugin("thumbly.baldiplus.fieldtripAPI", "Thumbly's Field Trip API", "1.4.1")]
     [BepInDependency("mtm101.rulerp.bbplus.baldidevapi")]
     public class FieldTripsAPI : BaseUnityPlugin
     {
@@ -189,6 +189,14 @@ namespace ThumblysFieldTripsAPI
             assetMan.Add<GameObject>("MinigameTrigger", ObjectBase.Find("Minigame1Trigger").gameObject);
             assetMan.Add<GameObject>("MinigameTutorialTrigger", ObjectBase.Find("Minigame1Tutorial").gameObject);
             assetMan.Add<GameObject>("IntroBaldi", ObjectBase.Find("AnimatedTripBaldi").gameObject);
+        }
+
+        internal static string FormatTime(float time)
+        {
+            int seconds = Mathf.FloorToInt(time % 60f);
+            int minutes = Mathf.FloorToInt(time / 60f);
+            int miliseconds = Mathf.FloorToInt((time % 1) * 1000);
+            return string.Format(TimeScoreFormat, minutes, seconds, miliseconds);
         }
 
         private void Awake()
