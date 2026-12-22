@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace BunchOfFieldTrips.Reaping
 {
@@ -31,6 +32,11 @@ namespace BunchOfFieldTrips.Reaping
                 minigameHud.SetScore(score);
             else
                 minigameHud.SetRemaining(remaining);
+        }
+
+        public override void VirtualUpdate()
+        {
+            base.VirtualUpdate();
         }
     }
 }

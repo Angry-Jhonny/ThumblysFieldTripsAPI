@@ -574,6 +574,9 @@ namespace BunchOfFieldTrips
             gameRect = ReapingMinigame.transform.Find("GameCanvas").Find("Game");
             hud = Instantiate(FieldTripsAPI.minigameHudPref, gameRect);
             ReapingMinigame.GetComponent<Minigame_Reaping>().minigameHud = hud;
+            Image tractorImage = UIHelpers.CreateImage(Truck, gameRect, Vector3.zero, false);
+            tractorImage.name = "Tractor";
+            tractorImage.rectTransform.localPosition = new Vector3(115, 100);
 
             gameRect.Find("BG").GetComponent<Image>().sprite = ReapingBG;
 
@@ -627,6 +630,8 @@ namespace BunchOfFieldTrips
                 .AddMinigameTutorialBaldi(HaystackTutorial, new Vector3(125, 5, 144))
                 .AddMinigameTrigger(new MinigameSettings(HerdingMinigame, new Vector3(145, 5, 100)))
                 .AddMinigameTutorialBaldi(HerdingTutorial, new Vector3(145, 5, 84))
+                .AddMinigameTrigger(new MinigameSettings(ReapingMinigame, new Vector3(20, 5, 61)))
+                .AddMinigameTutorialBaldi(HerdingTutorial, new Vector3(22, 5, 81))
                 .SetLootTable(loot) // Required
                 .SetItemSettings(8, 3) // Required
                 .SetPitstopItemOffset(new Vector3(-225.25f, 0, 13.5f)) // Required (if there is a Minigame)
